@@ -1,0 +1,166 @@
+<!--
+================================================================================
+  index.html - THE MAIN HTML FILE (The Skeleton of Your Website)
+================================================================================
+
+WHAT IS THIS FILE?
+------------------
+This is the ONLY HTML file in your entire application. Think of it as the
+"skeleton" or "frame" of a house. Everything else (the walls, paint, furniture)
+is built by JavaScript and React.
+
+WHY DO WE NEED THIS?
+--------------------
+Every website needs at least one HTML file. The browser reads this file FIRST
+before anything else. This file tells the browser:
+  1. "Hey, this is a web page"
+  2. "Use the UTF-8 character set" (so special characters like ₹, é, etc. work)
+  3. "Make it responsive on mobile phones"
+  4. "Load the Google Inter font"
+  5. "Create a div with id='root' where React will put everything"
+
+HOW DOES IT WORK?
+-----------------
+  1. Browser reads this file
+  2. Sees the <div id="root"></div> (an empty box)
+  3. Loads JavaScript files (React, your code)
+  4. React takes over and fills that empty box with your entire app
+
+WHAT IS REACT?
+--------------
+React is a JavaScript library (a collection of pre-written code) that makes
+building websites easier. Instead of writing HTML for every page, you write
+"components" (reusable building blocks) in JavaScript. React then converts
+those components into real HTML that the browser can display.
+
+WHAT IS JSX?
+------------
+JSX is a special syntax that looks like HTML but is actually JavaScript.
+Example:
+  const element = <h1>Hello World</h1>;
+This is NOT real HTML - it's JavaScript that React converts to HTML.
+
+WHAT IS A COMPONENT?
+--------------------
+A component is like a LEGO brick. It's a reusable piece of code that can
+display something on screen. Examples:
+  - Navbar component (the top menu)
+  - LoginForm component (the login page)
+  - MatchCard component (a match display card)
+
+THE FLOW:
+---------
+  index.html (browser reads this)
+    → index.js (React starts here)
+      → App.js (main app component)
+        → Login.js, Register.js, AdminPanel.js, etc. (page components)
+
+CHARACTER ENCODING (UTF-8):
+--------------------------
+<meta charset="utf-8"> means the browser can display characters from ALL
+languages (English, Hindi, Chinese, Arabic, emojis, etc.). Without this,
+special characters might show as weird symbols.
+
+VIEWPORT META TAG:
+------------------
+<meta name="viewport" content="width=device-width, initial-scale=1">
+This makes your website look good on mobile phones. Without it, everything
+would look tiny on a phone screen.
+
+THEME COLOR:
+------------
+<meta name="theme-color" content="#1a237e">
+This sets the color of the browser's address bar on mobile phones.
+#1a237e is a dark blue color.
+
+GOOGLE FONTS:
+-------------
+The <link> tags load the "Inter" font from Google. This is a modern,
+clean font that makes text look professional. We load it from Google's
+servers because:
+  1. It's faster (Google's servers are very fast)
+  2. The font is already optimized for web
+  3. Browsers can cache it (save it for next time)
+
+THE ROOT DIV:
+-------------
+<div id="root"></div> is an EMPTY box. React will fill this box with
+your entire application. Think of it as a blank canvas where React paints
+everything.
+
+NOSCRIPT TAG:
+-------------
+<noscript>You need to enable JavaScript to run this app.</noscript>
+This message only shows if JavaScript is disabled in the browser.
+Without JavaScript, React cannot work, so the user sees this message.
+
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 
+    Character Encoding: UTF-8 supports all languages and special characters.
+    This is essential for displaying text from any language correctly.
+  -->
+  <meta charset="utf-8" />
+
+  <!-- 
+    Viewport Settings: Makes the website responsive (adjusts to screen size).
+    width=device-width = use the device's screen width
+    initial-scale=1 = don't zoom in or out initially
+    This is CRITICAL for mobile phones to display content properly.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 
+    Theme Color: Sets the color of the browser toolbar on mobile devices.
+    #1a237e is a dark navy blue color that matches our app's theme.
+  -->
+  <meta name="theme-color" content="#1a237e" />
+
+  <!-- 
+    Description: This text appears in Google search results under your website name.
+    It's important for SEO (Search Engine Optimization) so people can find your site.
+  -->
+  <meta name="description" content="Live Cricket Scoreboard - Real-time scores, commentary, and match updates" />
+
+  <!-- 
+    Page Title: This text appears in the browser tab and bookmarks.
+    It's also what Google shows as the main title in search results.
+  -->
+  <title>Live Cricket Scoreboard</title>
+
+  <!-- 
+    Google Fonts Preconnect: These lines tell the browser to start connecting
+    to Google's font servers BEFORE it actually needs the fonts.
+    This makes the page load faster because the connection is already established.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- 
+    Font Loading: This loads the "Inter" font family from Google Fonts.
+    We use weights 400 (normal), 500 (medium), 600 (semi-bold), 700 (bold), 800 (extra-bold).
+    &display=swap means show fallback font first, then swap to Inter when loaded.
+    This prevents invisible text while fonts are loading (FOIT - Flash of Invisible Text).
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 
+    NOSCRIPT: This message ONLY appears if JavaScript is turned OFF in the browser.
+    Since this is a React app (which requires JavaScript), without JS the app won't work.
+    This tells the user they need to enable JavaScript.
+  -->
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+
+  <!-- 
+    THE ROOT DIV: This is where your ENTIRE React application will be rendered.
+    React looks for this div by its id="root" and puts all your components inside it.
+    Right now it's empty, but React will fill it with your login page, dashboard, etc.
+    Think of it as an empty container that React fills with content.
+  -->
+  <div id="root"></div>
+</body>
+</html>

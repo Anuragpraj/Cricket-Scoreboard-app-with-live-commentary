@@ -1,0 +1,704 @@
+<!--
+================================================================================
+  index.html - THE MAIN HTML FILE (The Skeleton of Your Website)
+================================================================================
+
+WHAT IS THIS FILE?
+------------------
+This is the ONLY HTML file in your entire application. Think of it as the
+"skeleton" or "frame" of a house. Everything else (the walls, paint, furniture)
+is built by JavaScript and React.
+
+WHY DO WE NEED THIS?
+--------------------
+Every website needs at least one HTML file. The browser reads this file FIRST
+before anything else. This file tells the browser:
+  1. "Hey, this is a web page"
+  2. "Use the UTF-8 character set" (so special characters like ₹, é, etc. work)
+  3. "Make it responsive on mobile phones"
+  4. "Load the Google Inter font"
+  5. "Create a div with id='root' where React will put everything"
+
+HOW DOES IT WORK?
+-----------------
+  1. Browser reads this file
+  2. Sees the <div id="root"></div> (an empty box)
+  3. Loads JavaScript files (React, your code)
+  4. React takes over and fills that empty box with your entire app
+
+WHAT IS REACT?
+--------------
+React is a JavaScript library (a collection of pre-written code) that makes
+building websites easier. Instead of writing HTML for every page, you write
+"components" (reusable building blocks) in JavaScript. React then converts
+those components into real HTML that the browser can display.
+
+WHAT IS JSX?
+------------
+JSX is a special syntax that looks like HTML but is actually JavaScript.
+Example:
+  const element = <h1>Hello World</h1>;
+This is NOT real HTML - it's JavaScript that React converts to HTML.
+
+WHAT IS A COMPONENT?
+--------------------
+A component is like a LEGO brick. It's a reusable piece of code that can
+display something on screen. Examples:
+  - Navbar component (the top menu)
+  - LoginForm component (the login page)
+  - MatchCard component (a match display card)
+
+THE FLOW:
+---------
+  index.html (browser reads this)
+    → index.js (React starts here)
+      → App.js (main app component)
+        → Login.js, Register.js, AdminPanel.js, etc. (page components)
+
+CHARACTER ENCODING (UTF-8):
+--------------------------
+<meta charset="utf-8"> means the browser can display characters from ALL
+languages (English, Hindi, Chinese, Arabic, emojis, etc.). Without this,
+special characters might show as weird symbols.
+
+VIEWPORT META TAG:
+------------------
+<meta name="viewport" content="width=device-width, initial-scale=1">
+This makes your website look good on mobile phones. Without it, everything
+would look tiny on a phone screen.
+
+THEME COLOR:
+------------
+<meta name="theme-color" content="#1a237e">
+This sets the color of the browser's address bar on mobile phones.
+#1a237e is a dark blue color.
+
+GOOGLE FONTS:
+-------------
+The <link> tags load the "Inter" font from Google. This is a modern,
+clean font that makes text look professional. We load it from Google's
+servers because:
+  1. It's faster (Google's servers are very fast)
+  2. The font is already optimized for web
+  3. Browsers can cache it (save it for next time)
+
+THE ROOT DIV:
+-------------
+<div id="root"></div> is an EMPTY box. React will fill this box with
+your entire application. Think of it as a blank canvas where React paints
+everything.
+
+NOSCRIPT TAG:
+-------------
+<noscript>You need to enable JavaScript to run this app.</noscript>
+This message only shows if JavaScript is disabled in the browser.
+Without JavaScript, React cannot work, so the user sees this message.
+
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- 
+    Character Encoding: UTF-8 supports all languages and special characters.
+    This is essential for displaying text from any language correctly.
+  -->
+  <meta charset="utf-8" />
+
+  <!-- 
+    Viewport Settings: Makes the website responsive (adjusts to screen size).
+    width=device-width = use the device's screen width
+    initial-scale=1 = don't zoom in or out initially
+    This is CRITICAL for mobile phones to display content properly.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- 
+    Theme Color: Sets the color of the browser toolbar on mobile devices.
+    #1a237e is a dark navy blue color that matches our app's theme.
+  -->
+  <meta name="theme-color" content="#1a237e" />
+
+  <!-- 
+    Description: This text appears in Google search results under your website name.
+    It's important for SEO (Search Engine Optimization) so people can find your site.
+  -->
+  <meta name="description" content="Live Cricket Scoreboard - Real-time scores, commentary, and match updates" />
+
+  <!-- 
+    Page Title: This text appears in the browser tab and bookmarks.
+    It's also what Google shows as the main title in search results.
+  -->
+  <title>Live Cricket Scoreboard</title>
+
+  <!-- 
+    Google Fonts Preconnect: These lines tell the browser to start connecting
+    to Google's font servers BEFORE it actually needs the fonts.
+    This makes the page load faster because the connection is already established.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- 
+    Font Loading: This loads the "Inter" font family from Google Fonts.
+    We use weights 400 (normal), 500 (medium), 600 (semi-bold), 700 (bold), 800 (extra-bold).
+    &display=swap means show fallback font first, then swap to Inter when loaded.
+    This prevents invisible text while fonts are loading (FOIT - Flash of Invisible Text).
+  -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 
+    NOSCRIPT: This message ONLY appears if JavaScript is turned OFF in the browser.
+    Since this is a React app (which requires JavaScript), without JS the app won't work.
+    This tells the user they need to enable JavaScript.
+  -->
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+
+  <!-- 
+    THE ROOT DIV: This is where your ENTIRE React application will be rendered.
+    React looks for this div by its id="root" and puts all your components inside it.
+    Right now it's empty, but React will fill it with your login page, dashboard, etc.
+    Think of it as an empty container that React fills with content.
+  -->
+  <div id="root"></div>
+</body>
+</html>
+
+  /* Very light gray */
+  border-radius: var(--radius-sm);  /* Rounded corners */
+}
+
+.setting-item label {
+  display: flex;                /* Horizontal layout */
+  align-items: center;          /* Vertically center */
+  gap: 12px;                    /* Space between checkbox and text */
+  font-weight: 600;             /* Semi-bold */
+  cursor: pointer;              /* Hand cursor */
+  font-size: 15px;              /* Medium text */
+  color: var(--text);           /* Dark gray */
+}
+
+.setting-item input[type="checkbox"] {
+  width: 20px;                  /* Width */
+  height: 20px;                 /* Height */
+  cursor: pointer;              /* Hand cursor */
+  accent-color: var(--primary); /* Blue checkmark */
+}
+
+.setting-item input[type="text"] {
+  width: 100%;                  /* Full width */
+  padding: 14px;                /* Inner spacing */
+  margin-top: 12px;             /* Space above */
+  border: 2px solid var(--border);  /* Light gray border */
+  border-radius: var(--radius-sm);   /* Rounded corners */
+  font-size: 14px;              /* Small text */
+  font-family: inherit;           /* Use parent's font */
+}
+
+.setting-item input[type="text"]:focus {
+  outline: none;                /* Remove default outline */
+  border-color: var(--primary); /* Blue border on focus */
+}
+
+.hint {
+  color: var(--text-muted);     /* Light gray */
+  font-size: 13px;              /* Small text */
+  margin-top: 8px;              /* Space above */
+  margin-left: 32px;            /* Indented */
+  line-height: 1.4;             /* Line spacing */
+}
+
+/*
+================================================================================
+  PROFILE PAGE - User profile styling
+================================================================================
+The profile page shows the user's information and allows editing.
+
+PROFILE CONTAINER:
+------------------
+  - display: flex = use flexbox
+  - justify-content: center = center horizontally
+  - padding: 20px = outer spacing
+
+PROFILE CARD:
+-------------
+  - max-width: 500px = don't get too wide
+  - border-radius: var(--radius) = rounded corners
+  - overflow: hidden = clip content that goes outside
+
+PROFILE HEADER:
+---------------
+  - background: linear-gradient(...) = gradient background
+    linear-gradient goes from primary color to primary-light
+  - color: white = white text
+  - padding: 40px = generous spacing
+  - text-align: center = center content
+
+PROFILE AVATAR:
+---------------
+  - width: 80px, height: 80px = size
+  - border-radius: 50% = perfect circle
+  - background: rgba(255,255,255,0.2) = semi-transparent white
+  - border: 3px solid rgba(255,255,255,0.3) = semi-transparent white border
+
+MEMBER SINCE:
+-------------
+  - opacity: 0.85 = slightly transparent
+  - font-size: 14px = small
+
+================================================================================
+*/
+.profile-container {
+  display: flex;                /* Use flexbox */
+  justify-content: center;      /* Center horizontally */
+  padding: 20px;                /* Outer spacing */
+}
+
+.profile-card {
+  width: 100%;                  /* Full width */
+  max-width: 500px;             /* Maximum width */
+  background: var(--card-bg);   /* White background */
+  border-radius: var(--radius); /* Rounded corners */
+  box-shadow: var(--shadow);    /* Subtle shadow */
+  overflow: hidden;             /* Clip overflow */
+}
+
+.profile-header {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);  /* Gradient */
+  color: white;                 /* White text */
+  padding: 40px;                /* Inner spacing */
+  text-align: center;           /* Center content */
+}
+
+.profile-avatar {
+  width: 80px;                  /* Width */
+  height: 80px;                 /* Height */
+  background: rgba(255,255,255,0.2);  /* Semi-transparent white */
+  border-radius: 50%;           /* Perfect circle */
+  display: flex;                /* Use flexbox */
+  align-items: center;          /* Vertically center */
+  justify-content: center;      /* Horizontally center */
+  font-size: 36px;              /* Large text */
+  font-weight: 700;             /* Bold */
+  margin: 0 auto 16px;          /* Center horizontally, space below */
+  border: 3px solid rgba(255,255,255,0.3);  /* Semi-transparent border */
+}
+
+.profile-info h2 {
+  font-size: 24px;              /* Large text */
+  font-weight: 700;             /* Bold */
+  margin-bottom: 8px;           /* Space below */
+}
+
+.member-since {
+  opacity: 0.85;                /* Slightly transparent */
+  font-size: 14px;              /* Small text */
+  margin-top: 8px;              /* Space above */
+}
+
+.profile-form {
+  padding: 32px;                /* Inner spacing */
+}
+
+.profile-form h3 {
+  color: var(--primary);        /* Blue heading */
+  margin-bottom: 24px;          /* Space below */
+  font-size: 18px;              /* Medium text */
+  font-weight: 700;             /* Bold */
+}
+
+/*
+================================================================================
+  FORM ROW - Horizontal grouping of form elements
+================================================================================
+Form rows are used to place multiple inputs side by side.
+  - display: flex = horizontal layout
+  - gap: 12px = space between inputs
+
+FORM ROW LARGE:
+---------------
+  - gap: 16px = more space
+  - margin: 16px 0 = more vertical space
+
+================================================================================
+*/
+.form-row {
+  display: flex;                /* Horizontal layout */
+  gap: 12px;                    /* Space between inputs */
+  margin: 12px 0;               /* Vertical space */
+}
+
+.form-row.large {
+  gap: 16px;                    /* More space */
+  margin: 16px 0;               /* More vertical space */
+}
+
+.form-row.large input,
+.form-row.large select {
+  flex: 1;                      /* Equal width */
+  padding: 14px;                /* Inner spacing */
+  font-size: 14px;              /* Small text */
+  border: 2px solid var(--border);  /* Light gray border */
+  border-radius: var(--radius-sm);   /* Rounded corners */
+  font-family: inherit;           /* Use parent's font */
+}
+
+.form-row.large input:focus,
+.form-row.large select:focus {
+  outline: none;                /* Remove default outline */
+  border-color: var(--primary); /* Blue border on focus */
+}
+
+/*
+================================================================================
+  MATCH ACTIONS - Buttons for match management
+================================================================================
+These are the action buttons on match cards (Update, Delete).
+
+================================================================================
+*/
+.match-actions {
+  display: flex;                /* Horizontal layout */
+  gap: 10px;                    /* Space between buttons */
+  margin-top: 16px;             /* Space above */
+  flex-wrap: wrap;              /* Wrap on small screens */
+}
+
+/*
+================================================================================
+  EMPTY STATES - What to show when there's no data
+================================================================================
+Empty states are shown when there's nothing to display.
+  - text-align: center = center everything
+  - padding: 48px 24px = generous spacing
+  - color: var(--text-muted) = light gray
+
+EMPTY ICON:
+-----------
+  - font-size: 48px = very large emoji/icon
+  - display: block = on its own line
+  - margin-bottom: 16px = space below
+
+EMPTY TEXT:
+-----------
+  - font-style: italic = italic text
+  - text-align: center = center
+  - padding: 16px = inner spacing
+
+================================================================================
+*/
+.empty-state {
+  text-align: center;           /* Center content */
+  padding: 48px 24px;           /* Inner spacing */
+  color: var(--text-muted);     /* Light gray */
+  grid-column: 1 / -1;          /* Span all columns in grid */
+}
+
+.empty-icon {
+  font-size: 48px;              /* Very large */
+  display: block;               /* On its own line */
+  margin-bottom: 16px;          /* Space below */
+}
+
+.empty-text {
+  color: var(--text-muted);     /* Light gray */
+  font-style: italic;           /* Italic */
+  text-align: center;           /* Center */
+  padding: 16px;                /* Inner spacing */
+}
+
+/*
+================================================================================
+  SECTION STYLES - Reusable section styling
+================================================================================
+
+MATCH SECTION:
+--------------
+  - margin-bottom: 40px = space below each section
+
+MATCH SECTION H3:
+------------------
+  - border-bottom: 2px solid var(--border) = line below heading
+  - padding-bottom: 8px = space between text and line
+
+SECTION HINT:
+-------------
+  - color: var(--text-muted) = light gray
+  - font-size: 14px = small
+  - margin-bottom: 20px = space below
+
+TOSS INFO:
+----------
+  - color: var(--text-light) = gray
+  - font-size: 14px = small
+  - margin-top: 8px = space above
+
+VENUE, DATE, SCORE-LINE:
+------------------------
+  - color: var(--text-light) = gray
+  - font-size: 14px = small
+  - margin: 4px 0 = small vertical space
+
+CLICK HINT:
+-----------
+  - color: #9c27b0 = purple (for CricAPI)
+  - font-size: 13px = small
+  - margin-top: 12px = space above
+  - display: block = on its own line
+  - font-weight: 600 = semi-bold
+
+================================================================================
+*/
+.match-section {
+  margin-bottom: 40px;          /* Space below */
+}
+
+.match-section h3 {
+  color: var(--primary);        /* Blue heading */
+  font-size: 20px;              /* Medium-large */
+  font-weight: 700;             /* Bold */
+  margin-bottom: 16px;          /* Space below */
+  padding-bottom: 8px;          /* Space between text and line */
+  border-bottom: 2px solid var(--border);  /* Bottom line */
+}
+
+.section-hint {
+  color: var(--text-muted);     /* Light gray */
+  font-size: 14px;              /* Small */
+  margin-bottom: 20px;          /* Space below */
+}
+
+.toss-info {
+  color: var(--text-light);     /* Gray */
+  font-size: 14px;              /* Small */
+  margin-top: 8px;              /* Space above */
+}
+
+.venue, .date, .score-line {
+  color: var(--text-light);     /* Gray */
+  font-size: 14px;              /* Small */
+  margin: 4px 0;                /* Small vertical space */
+}
+
+.click-hint {
+  color: #9c27b0;               /* Purple */
+  font-size: 13px;              /* Small */
+  margin-top: 12px;             /* Space above */
+  display: block;               /* On its own line */
+  font-weight: 600;             /* Semi-bold */
+}
+
+/*
+================================================================================
+  ADMIN PANEL & USER DASHBOARD - Page heading styles
+================================================================================
+
+================================================================================
+*/
+.admin-panel h2 {
+  color: var(--primary);        /* Blue heading */
+  margin-bottom: 24px;          /* Space below */
+  font-size: 28px;              /* Large */
+  font-weight: 800;             /* Extra bold */
+}
+
+.user-dashboard h2 {
+  color: var(--primary);        /* Blue heading */
+  margin-bottom: 24px;          /* Space below */
+  font-size: 28px;              /* Large */
+  font-weight: 800;             /* Extra bold */
+}
+
+/*
+================================================================================
+  RESPONSIVE DESIGN - Styles for different screen sizes
+================================================================================
+Responsive design means the website looks good on ALL devices:
+  - Desktop computers (large screens)
+  - Tablets (medium screens)
+  - Mobile phones (small screens)
+
+HOW MEDIA QUERIES WORK:
+-----------------------
+@media (max-width: 768px) { ... }
+This means: "Apply these styles ONLY when the screen is 768 pixels or narrower."
+
+COMMON BREAKPOINTS:
+-------------------
+  - 1200px = large desktops
+  - 992px = desktops
+  - 768px = tablets
+  - 480px = mobile phones
+
+WHAT CHANGES ON SMALL SCREENS:
+------------------------------
+  - Navbar becomes vertical (stacked)
+  - Match cards become single column
+  - Score display becomes vertical
+  - Buttons become full width
+  - Forms stack vertically
+  - Font sizes decrease
+
+FLEX-DIRECTION: COLUMN:
+-----------------------
+This changes horizontal layouts to vertical (stacked).
+Example: navbar links go from horizontal row to vertical stack.
+
+TRANSFORM: ROTATE(90DEG):
+-------------------------
+This rotates the "VS" text 90 degrees on mobile so it fits vertically.
+
+================================================================================
+*/
+@media (max-width: 768px) {
+  /* Navbar becomes vertical on small screens */
+  .navbar {
+    flex-direction: column;     /* Stack vertically */
+    height: auto;                 /* Auto height */
+    padding: 12px 16px;           /* Smaller padding */
+    gap: 12px;                    /* Space between items */
+  }
+
+  .nav-links {
+    flex-wrap: wrap;              /* Wrap to next line */
+    justify-content: center;      /* Center horizontally */
+    width: 100%;                    /* Full width */
+  }
+
+  .container {
+    padding: 16px;                /* Smaller padding */
+  }
+
+  .home h1 {
+    font-size: 32px;              /* Smaller heading */
+  }
+
+  .home-subtitle {
+    font-size: 16px;              /* Smaller text */
+  }
+
+  .matches-grid {
+    grid-template-columns: 1fr;   /* Single column */
+  }
+
+  .score-board {
+    flex-direction: column;       /* Stack vertically */
+    gap: 16px;                    /* Space between items */
+  }
+
+  .vs {
+    transform: rotate(90deg);   /* Rotate VS text */
+    padding: 8px 0;               /* Adjust padding */
+  }
+
+  .score-display, .score-display.large {
+    flex-direction: column;       /* Stack vertically */
+    gap: 16px;                    /* Space between items */
+  }
+
+  .update-controls, .update-controls.large {
+    flex-direction: column;       /* Stack vertically */
+  }
+
+  .btn-score, .btn-wicket, .btn-over {
+    width: 100%;                  /* Full width */
+  }
+
+  .tabs {
+    flex-wrap: wrap;              /* Wrap to next line */
+  }
+
+  .form-row, .form-row.large {
+    flex-direction: column;       /* Stack vertically */
+  }
+
+  .comm-form.large {
+    flex-direction: column;       /* Stack vertically */
+  }
+
+  .comm-form.large input {
+    width: 100%;                  /* Full width */
+  }
+
+  .match-controls {
+    flex-direction: column;       /* Stack vertically */
+  }
+
+  .match-controls .btn {
+    width: 100%;                  /* Full width */
+  }
+
+  .auth-form {
+    padding: 24px;                /* Smaller padding */
+  }
+
+  .profile-header {
+    padding: 24px;                /* Smaller padding */
+  }
+
+  .profile-form {
+    padding: 24px;                /* Smaller padding */
+  }
+}
+
+@media (max-width: 480px) {
+  /* Even smaller screens (mobile phones) */
+  .home h1 {
+    font-size: 26px;              /* Even smaller heading */
+  }
+
+  .score-value {
+    font-size: 28px;              /* Smaller score */
+  }
+
+  .score-box.large .score-value {
+    font-size: 36px;              /* Smaller large score */
+  }
+
+  .btn-large {
+    padding: 12px 20px;           /* Smaller padding */
+    font-size: 14px;              /* Smaller text */
+  }
+
+  .tab-content {
+    padding: 20px;                /* Smaller padding */
+  }
+
+  .match-card {
+    padding: 16px;                /* Smaller padding */
+  }
+}
+
+/*
+================================================================================
+  SCROLLBAR STYLING - Custom scrollbar appearance
+================================================================================
+These styles customize the scrollbar in Chrome, Safari, and Edge.
+Firefox uses different properties and is not styled here.
+
+::-webkit-scrollbar = the scrollbar itself
+::-webkit-scrollbar-track = the track (background area)
+::-webkit-scrollbar-thumb = the draggable handle
+
+border-radius: 4px = rounded corners on scrollbar parts
+
+================================================================================
+*/
+::-webkit-scrollbar {
+  width: 8px;                   /* Width of vertical scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;          /* Light gray track */
+  border-radius: 4px;             /* Rounded corners */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;          /* Medium gray handle */
+  border-radius: 4px;             /* Rounded corners */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;          /* Darker gray on hover */
+}
